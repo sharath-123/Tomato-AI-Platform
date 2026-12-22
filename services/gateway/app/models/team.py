@@ -51,6 +51,12 @@ class Team(Base):
         DateTime(timezone=True),
         default = lambda: datetime.now(timezone.utc),
     )
+    routing_policy = mapped_column(
+        String(20),
+        nullable=False,
+        default="quality",
+        server_default="quality",
+    )
 
 class APIKey(Base):
     __tablename__ = "api_keys"

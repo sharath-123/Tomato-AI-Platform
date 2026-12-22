@@ -35,6 +35,7 @@ async def create_eval_team(
         rpm_limit=payload.rpm or 60,
         budget_inr=payload.budget_inr or 1000.0,
         blocked_topics=payload.blocked_topics or [],
+        routing_policy=payload.routing_policy,
     )
 
     api_key = generate_api_key()
