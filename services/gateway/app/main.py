@@ -7,6 +7,8 @@ from services.gateway.app.api.chat import router as chat_router
 from services.gateway.app.api.eval import router as eval_router
 from services.gateway.app.api.prompts import router as prompts_router
 from services.gateway.app.api.metrics import router as metrics_router
+from fastapi.middleware.cors import CORSMiddleware
+from services.gateway.app.core.config import settings
 
 from services.gateway.app.core.database import (
     init_db,
@@ -43,6 +45,18 @@ app = FastAPI(
     description="Unified enterprise LLM gateway",
     version="0.1.0",
     lifespan=lifespan,
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        origin.strip()
+        for origin in settings.cors_origins.split(",")
+        if origin.strip()
+    ],
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization", "X-Tomato-Admin-Key"],
 )
 
 

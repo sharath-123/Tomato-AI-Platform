@@ -1,0 +1,12 @@
+﻿fastapi==0.168.3
+uvicorn==0.58.0
+SQLAlchemy==2.1.10
+asyncpg==0.32.0
+redis==8.2.1
+qdrant-client==1.20.1
+fastembed==0.10.0
+openai==3.74.1
+jsonschema==4.26.0
+pydantic-settings==2.16.4
+python-dotenv==1.2.4
+httpx==0.29.0

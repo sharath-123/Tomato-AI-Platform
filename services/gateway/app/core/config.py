@@ -1,4 +1,4 @@
-from pydantic_settings import BaseSettings, SettingsConfigDict
+﻿from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     app_env : str = "development"
@@ -9,6 +9,7 @@ class Settings(BaseSettings):
 
     redis_url : str = "redis://localhost:6379/0"
     qdrant_url : str = "http://localhost:6333"
+    cors_origins: str = "http://localhost:5173"
 
     gemini_api_key: str = ""
     groq_api_key: str = ""
@@ -38,5 +39,6 @@ class Settings(BaseSettings):
         env_file= ".env",
         extra= "ignore",
     )
+
 
 settings = Settings()
