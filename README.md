@@ -363,4 +363,7 @@ This is a development/challenge implementation and should not be treated as prod
 
 ## License
 
-Add the license selected for this repository before redistributing the project. Until a license is added, assume standard copyright applies.
+Copyright (c) 2026 Sharath Chandra Akkaldevi.
+
+This project is licensed under the MIT License.
+See the [LICENSE](LICENSE) file for details.
