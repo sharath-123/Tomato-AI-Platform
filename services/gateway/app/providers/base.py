@@ -23,10 +23,15 @@ class BaseProvider(ABC):
         messages: list[dict],
         **kwargs
     ):
+        # Request usage information in the final streaming chunk.
+        stream_options = kwargs.pop("stream_options", {}) or {}
+        stream_options["include_usage"] = True
+
         stream = await self.client.chat.completions.create(
             model=self.model,
             messages=messages,
             stream=True,
+            stream_options=stream_options,
             **kwargs,
         )
 

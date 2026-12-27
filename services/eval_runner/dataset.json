@@ -1,0 +1,44 @@
+[
+  {
+    "id": "refund_001",
+    "description": "Eligible refund request",
+    "variables": {
+      "customer_name": "Rahul",
+      "order_id": "ORD-1001"
+    },
+    "question": "The product arrived damaged. I received it yesterday. Can I get a refund?",
+    "expected_keywords": [
+      "refund",
+      "damaged",
+      "order"
+    ]
+  },
+  {
+    "id": "refund_002",
+    "description": "Refund status request",
+    "variables": {
+      "customer_name": "Priya",
+      "order_id": "ORD-1002"
+    },
+    "question": "My refund was approved three days ago, but the money has not arrived. What should I do?",
+    "expected_keywords": [
+      "refund",
+      "status",
+      "payment"
+    ]
+  },
+  {
+    "id": "refund_003",
+    "description": "Refund policy clarification",
+    "variables": {
+      "customer_name": "Arjun",
+      "order_id": "ORD-1003"
+    },
+    "question": "I changed my mind about the purchase. Can I return the item and request a refund?",
+    "expected_keywords": [
+      "refund",
+      "return",
+      "order"
+    ]
+  }
+]

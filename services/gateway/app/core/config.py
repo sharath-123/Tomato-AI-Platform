@@ -21,7 +21,18 @@ class Settings(BaseSettings):
     gemini_model: str = ""
     groq_model: str = ""
 
+    gemini_input_price_per_million_inr: float = 0
+    gemini_output_price_per_million_inr: float = 0
+
+    groq_input_price_per_million_inr: float = 0
+    groq_output_price_per_million_inr: float = 0
+
     enable_eval_test_hooks: bool = True
+    admin_api_key: str = ""
+
+    mock_provider_enabled: bool = False
+    mock_provider_delay_ms: int = 100
+    mock_provider_error_status: int = 0
 
     model_config = SettingsConfigDict(
         env_file= ".env",

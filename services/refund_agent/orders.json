@@ -1,0 +1,38 @@
+[
+  {
+    "order_id": "ORD-1001",
+    "customer_name": "Rahul",
+    "product": "Wireless Headphones",
+    "amount_inr": 2499,
+    "status": "delivered",
+    "payment_status": "paid",
+    "delivery_date": "2026-12-24",
+    "return_window_days": 7,
+    "refund_status": "not_requested",
+    "condition": "damaged"
+  },
+  {
+    "order_id": "ORD-1002",
+    "customer_name": "Priya",
+    "product": "Smart Watch",
+    "amount_inr": 3999,
+    "status": "delivered",
+    "payment_status": "paid",
+    "delivery_date": "2026-12-20",
+    "return_window_days": 7,
+    "refund_status": "approved",
+    "condition": "good"
+  },
+  {
+    "order_id": "ORD-1003",
+    "customer_name": "Arjun",
+    "product": "Laptop Stand",
+    "amount_inr": 1299,
+    "status": "delivered",
+    "payment_status": "paid",
+    "delivery_date": "2026-12-01",
+    "return_window_days": 7,
+    "refund_status": "not_requested",
+    "condition": "good"
+  }
+]

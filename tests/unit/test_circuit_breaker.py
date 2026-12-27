@@ -71,3 +71,25 @@ def test_half_open_failure_reopens_circuit():
 
     # Recovery timeout has not expired again.
     assert breaker.allow_request() is False
+
+
+def test_only_one_request_allowed_in_half_open():
+    breaker = CircuitBreaker(
+        failure_threshold=1,
+        recovery_timeout=0,
+    )
+
+    breaker.record_failure()
+
+    # First request gets the half-open trial.
+    assert breaker.allow_request() is True
+    assert breaker.state == CircuitState.HALF_OPEN
+
+    # Concurrent/subsequent trial requests are rejected.
+    assert breaker.allow_request() is False
+
+    # Successful trial closes the circuit.
+    breaker.record_success()
+
+    assert breaker.state == CircuitState.CLOSED
+    assert breaker.allow_request() is True

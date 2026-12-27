@@ -1,5 +1,6 @@
 
 import importlib
+import os
 
 import pytest  # pyright: ignore[reportMissingImports]
 
@@ -14,7 +15,12 @@ except (ImportError, AttributeError):
 from services.gateway.app.providers.registry import provider_registry
 
 
+
 @pytest.mark.asyncio
+@pytest.mark.skipif(
+    os.getenv("RUN_PROVIDER_SMOKE") != "1",
+    reason="Live provider tests are opt-in",
+)
 async def test_real_provider_smoke():
 
     assert provider_registry, "No providers configured"

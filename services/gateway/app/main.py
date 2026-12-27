@@ -1,16 +1,40 @@
 
 from contextlib import asynccontextmanager
-from services.gateway.app.api.chat import router as chat_router
+
 from fastapi import FastAPI
 
-from services.gateway.app.core.database import init_db, close_db
+from services.gateway.app.api.chat import router as chat_router
 from services.gateway.app.api.eval import router as eval_router
+from services.gateway.app.api.prompts import router as prompts_router
+from services.gateway.app.api.metrics import router as metrics_router
+
+from services.gateway.app.core.database import (
+    init_db,
+    close_db,
+)
+
+from services.gateway.app.core.redis_client import (
+    check_redis_connection,
+    close_redis_connection,
+)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await init_db()
+
+    redis_ready = await check_redis_connection()
+
+    if not redis_ready:
+        await close_db()
+        raise RuntimeError("Redis connection failed")
+
+    print("Tomato AI: PostgreSQL connected")
+    print("Tomato AI: Redis connected")
+
     yield
+
+    await close_redis_connection()
     await close_db()
 
 
@@ -21,8 +45,11 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+
 app.include_router(chat_router)
 app.include_router(eval_router)
+app.include_router(prompts_router)
+app.include_router(metrics_router)
 
 
 @app.get("/")
@@ -36,7 +63,10 @@ async def root():
 
 @app.get("/health")
 async def health():
+    redis_ready = await check_redis_connection()
+
     return {
-        "status": "healthy",
+        "status": "healthy" if redis_ready else "degraded",
         "service": "gateway",
+        "redis": "connected" if redis_ready else "disconnected",
     }

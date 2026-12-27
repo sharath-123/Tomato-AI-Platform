@@ -1,0 +1,288 @@
+{
+  "run_id": "eval-20261226-092426",
+  "created_at": "2026-12-26T09:24:26.216512+00:00",
+  "summary": {
+    "prompt_name": "refund_resolution",
+    "versions": [
+      1,
+      2
+    ],
+    "providers": [
+      "gemini",
+      "groq"
+    ],
+    "total_cases": 12,
+    "successful_cases": 11,
+    "failed_cases": 1,
+    "average_latency_ms": 1696.8,
+    "average_keyword_score": 0.9091,
+    "total_cost_inr": "0.719394"
+  },
+  "results": [
+    {
+      "case_id": "refund_001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_version": 1,
+      "answer": "Hello Rahul,\n\nThank you for reaching out to us, and I am so sorry to hear that your order (ORD-1001) arrived damaged yesterday. I completely understand your frustration—that is certainly not the experience we want you to have. \n\nI would be more than happy to help you process a refund for this item right away. \n\nTo help me expedite this for you, could you please reply with a quick photo showing the damage to the product? \n\nOnce I have that, I will issue your full refund to your original payment method and provide you with a return shipping label (if needed) at no cost to you. \n\nThank you for your patience, Rahul, and I look forward to getting this resolved for you quickly.",
+      "latency_ms": 9419.84,
+      "prompt_tokens": 43,
+      "completion_tokens": 155,
+      "total_tokens": 198,
+      "cost_inr": "0.037136",
+      "quality": {
+        "score": 1.0,
+        "matched_keywords": [
+          "refund",
+          "damaged",
+          "order"
+        ],
+        "missing_keywords": [],
+        "passed": true
+      },
+      "status": "success"
+    },
+    {
+      "case_id": "refund_002",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_version": 1,
+      "answer": "Hello Priya,\n\nThank you for reaching out, and I completely understand your concern regarding the delay in receiving your refund for order **ORD-1002**. \n\nOnce a refund is approved on our end, the time it takes for the funds to appear in your account depends on your payment provider:\n\n* **Credit/Debit Cards:** Typically take **3 to 7 business days** to reflect on your statement.\n* **PayPal / Digital Wallets:** Usually take **1 to 3 business days**.\n* **Bank Transfers:** Can take up to **5 to 10 business days**, depending on your financial institution's processing times.\n\nSince it has been three days since the approval, your refund is likely still processing through the banking system. However, to ensure everything is moving along correctly, I would be happy to double-check the transaction reference number for you. \n\nCould you please confirm your preferred payment method (e.g., Visa ending in 1234, PayPal, etc.)? If the funds do not appear within the next 3 business days, please let me know, and we will escalate this directly with our finance team to track it down for you.\n\nBest regards,  \nYour Refund Assistant",
+      "latency_ms": 1342.36,
+      "prompt_tokens": 47,
+      "completion_tokens": 255,
+      "total_tokens": 302,
+      "cost_inr": "0.060434",
+      "quality": {
+        "score": 0.6667,
+        "matched_keywords": [
+          "refund",
+          "payment"
+        ],
+        "missing_keywords": [
+          "status"
+        ],
+        "passed": false
+      },
+      "status": "success"
+    },
+    {
+      "case_id": "refund_003",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_version": 1,
+      "answer": "Hello Arjun, \n\nThank you for reaching out to us. I would be happy to help you with your return and refund for order **ORD-1003**. \n\nSince you've changed your mind, you are certainly welcome to return the item, provided it is still in its original condition and packaging. \n\nTo get the return process started, could you please confirm a few quick details for me?\n1. Is the item unused and in its original packaging?\n2. Would you prefer a refund to your original payment method or store credit?\n\nOnce I have this information, I will generate a prepaid return shipping label for you and outline the next steps. \n\nLooking forward to your reply!",
+      "latency_ms": 1063.04,
+      "prompt_tokens": 45,
+      "completion_tokens": 146,
+      "total_tokens": 191,
+      "cost_inr": "0.035105",
+      "quality": {
+        "score": 1.0,
+        "matched_keywords": [
+          "refund",
+          "return",
+          "order"
+        ],
+        "missing_keywords": [],
+        "passed": true
+      },
+      "status": "success"
+    },
+    {
+      "case_id": "refund_001",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": 1,
+      "answer": "Hello Rahul,\n\nI am very sorry to hear that your order **ORD-1001** arrived damaged. I understand how frustrating this must be, and I would like to help you resolve this immediately.\n\nYes, you are eligible for a refund. To process this, please follow these steps:\n\n1.  **Take Photos:** Please take clear photos of the damaged product and the packaging.\n2.  **Send Evidence:** Reply to this message with the photos attached.\n3.  **Refund Processing:** Once we receive the photos, we will approve your refund. The amount will be returned to your original payment method within 3–5 business days.\n\nPlease let me know if you have any trouble attaching the photos. I’m here to help!",
+      "latency_ms": 418.83,
+      "prompt_tokens": 58,
+      "completion_tokens": 159,
+      "total_tokens": 217,
+      "cost_inr": "0.063291",
+      "quality": {
+        "score": 1.0,
+        "matched_keywords": [
+          "refund",
+          "damaged",
+          "order"
+        ],
+        "missing_keywords": [],
+        "passed": true
+      },
+      "status": "success"
+    },
+    {
+      "case_id": "refund_002",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": 1,
+      "answer": "Hi Priya,\n\nI’m sorry to hear that your refund for order **ORD-1002** hasn’t arrived yet, even though it was approved three days ago. I understand how frustrating this can be.\n\nHere’s what typically happens and what you can do:\n\n1. **Processing Time**: Refunds usually take **3–10 business days** to appear in your account, depending on your bank or card issuer. Since it’s only been three days, it may still be within the normal processing window.\n2. **Check Your Statement**: Look for a pending or posted credit labeled with our store name or “Refund – ORD-1002.” Sometimes it appears as a pending transaction first.\n3. **Contact Your Bank**: If more than 5 business days have passed, reach out to your bank or card provider to confirm whether they’ve received the refund. They can often trace the transaction.\n\nIf you’d like, I can check the status of your refund on our end to confirm it was successfully issued. Would you like me to do that?",
+      "latency_ms": 545.11,
+      "prompt_tokens": 63,
+      "completion_tokens": 224,
+      "total_tokens": 287,
+      "cost_inr": "0.087776",
+      "quality": {
+        "score": 0.6667,
+        "matched_keywords": [
+          "refund",
+          "status"
+        ],
+        "missing_keywords": [
+          "payment"
+        ],
+        "passed": false
+      },
+      "status": "success"
+    },
+    {
+      "case_id": "refund_003",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": 1,
+      "answer": "Hello Arjun,\n\nI understand that you have changed your mind regarding your purchase for order **ORD-1003**. I would be happy to assist you with the return and refund process.\n\nTo proceed, please ensure the following:\n1. The item is in its original condition and packaging.\n2. You have the original receipt or order confirmation.\n\nCould you please confirm if the item is still in its original condition? Once confirmed, I will guide you through the next steps to initiate the return and process your refund.",
+      "latency_ms": 289.07,
+      "prompt_tokens": 61,
+      "completion_tokens": 110,
+      "total_tokens": 171,
+      "cost_inr": "0.045335",
+      "quality": {
+        "score": 1.0,
+        "matched_keywords": [
+          "refund",
+          "return",
+          "order"
+        ],
+        "missing_keywords": [],
+        "passed": true
+      },
+      "status": "success"
+    },
+    {
+      "case_id": "refund_001",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_version": 2,
+      "answer": "Hi Rahul, \n\nI am so sorry to hear that your order (ORD-1001) arrived damaged! I completely understand how frustrating it is to wait for an item and not be able to use it right away. \n\nI want to make this right for you immediately. Based on our policy for damaged items, I am happy to let you know that **you are fully eligible for a refund**, and we can also arrange a replacement if you'd prefer. \n\nTo get your refund processed as quickly as possible, could you please reply with a quick photo of the damage? As soon as I receive that, I will process the full refund back to your original payment method, which usually takes 3-5 business days to show in your account.\n\nAgain, I sincerely apologize for the inconvenience, Rahul. Let me know if you would like a refund or a replacement, and I'll take care of it right away!",
+      "latency_ms": 1036.08,
+      "prompt_tokens": 47,
+      "completion_tokens": 192,
+      "total_tokens": 239,
+      "cost_inr": "0.045826",
+      "quality": {
+        "score": 1.0,
+        "matched_keywords": [
+          "refund",
+          "damaged",
+          "order"
+        ],
+        "missing_keywords": [],
+        "passed": true
+      },
+      "status": "success"
+    },
+    {
+      "case_id": "refund_002",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_version": 2,
+      "answer": "Hello Priya, \n\nThank you for reaching out, and I completely understand your concern. Waiting for funds to clear can be frustrating, especially when you know the refund has already been approved. I'm here to help clarify this for you!\n\nFor order **ORD-1002**, I can confirm that our finance team successfully processed your refund on our end three days ago. \n\nHowever, depending on your bank or payment provider, it usually takes between **3 to 5 business days** for the funds to actually appear in your account. Because weekends and holidays don't always count as business days, the transaction is likely just finishing its final processing steps with your financial institution.\n\nHere is what you can do right now:\n* **Wait just a little longer:** Please give it until [Insert specific date, e.g., tomorrow/Friday], which will mark the full 5-business-day window. \n* **Check with your bank:** If the funds still haven't arrived by then, reach out to your bank's customer service and provide them with the refund confirmation. They will be able to see if a pending deposit is waiting on their end.\n\nIf the money hasn't shown up in your account after 5 full business days, please let me know right away. I will personally escalate this with our payment gateway to investigate further and make sure your money gets to you. \n\nThank you so much for your patience and understanding, Priya! Please let me know if you need help with anything else in the meantime.",
+      "latency_ms": 1642.54,
+      "prompt_tokens": 51,
+      "completion_tokens": 318,
+      "total_tokens": 369,
+      "cost_inr": "0.075153",
+      "quality": {
+        "score": 0.6667,
+        "matched_keywords": [
+          "refund",
+          "payment"
+        ],
+        "missing_keywords": [
+          "status"
+        ],
+        "passed": false
+      },
+      "status": "success"
+    },
+    {
+      "case_id": "refund_003",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_version": 2,
+      "answer": "Hello Arjun, \n\nThank you for reaching out to us regarding order ORD-1003. I completely understand that plans change, and I’d be more than happy to help you with your return and refund request. \n\nBecause your order falls within our standard 30-day return window and the item is in its original condition, you are fully eligible for a refund! \n\nHere is what we will need to do next to get this processed for you:\n1. **Initiate the Return:** I can generate a prepaid return shipping label for you right now. Would you like me to send that to your email on file?\n2. **Ship the Item Back:** Simply pack the item securely, attach the label, and drop it off at any of our designated shipping carriers.\n3. **Refund Processing:** Once we receive and inspect the item at our warehouse, your refund will be issued back to your original payment method within 3–5 business days.\n\nPlease let me know if you would like me to go ahead and email that return label to you, or if you have any other questions. We're here to make this as smooth as possible for you, Arjun!",
+      "latency_ms": 1731.97,
+      "prompt_tokens": 49,
+      "completion_tokens": 245,
+      "total_tokens": 294,
+      "cost_inr": "0.058171",
+      "quality": {
+        "score": 1.0,
+        "matched_keywords": [
+          "refund",
+          "return",
+          "order"
+        ],
+        "missing_keywords": [],
+        "passed": true
+      },
+      "status": "success"
+    },
+    {
+      "case_id": "refund_001",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": 2,
+      "answer": "Hello Rahul,\n\nI am truly sorry to hear that your order (ORD-1001) arrived damaged. I understand how disappointing it is to receive a product in that condition, especially when you were looking forward to it.\n\n**Yes, you are absolutely eligible for a refund.**\n\nSince the item arrived damaged, we will process a full refund to your original payment method. Here is what happens next:\n\n1.  **No Return Needed:** You do not need to send the damaged item back to us. You can safely dispose of it or keep it for parts, if you wish.\n2.  **Refund Processing:** I have initiated the refund for your order. It should appear in your account within **3–5 business days**, depending on your bank’s processing times.\n3.  **Confirmation:** You will receive a confirmation email shortly with the refund details.\n\nIf you have any other questions or need further assistance, please don’t hesitate to reach out. We appreciate your patience and hope to have the opportunity to serve you better in the future.\n\nWarm regards,  \nRefund Resolution Assistant",
+      "latency_ms": 459.28,
+      "prompt_tokens": 63,
+      "completion_tokens": 229,
+      "total_tokens": 292,
+      "cost_inr": "0.089631",
+      "quality": {
+        "score": 1.0,
+        "matched_keywords": [
+          "refund",
+          "damaged",
+          "order"
+        ],
+        "missing_keywords": [],
+        "passed": true
+      },
+      "status": "success"
+    },
+    {
+      "case_id": "refund_002",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": 2,
+      "answer": "Hi Priya,\n\nI completely understand your concern, and I’m sorry for the frustration this delay has caused. It is very common for refunds to take a little longer than expected to appear in your account, even after they have been approved on our end.\n\nHere is what is likely happening and what you can do:\n\n1.  **Bank Processing Time:** Once we approve a refund, it typically takes **3–5 business days** (and sometimes up to 7–10 days, depending on your bank) for the funds to be credited back to your original payment method. Since it has only been three days, your refund is likely still in transit between our system and your bank.\n2.  **Check Your Statement:** Please look for a pending transaction or a credit labeled with our company name or “Refund – ORD-1002.” Sometimes banks show the refund as “pending” before it becomes “posted.”\n3.  **Contact Your Bank:** If it has been more than 5 business days and you still don’t see the funds, I recommend reaching out to your bank’s customer service. They can confirm if they have received the refund request from us.\n\n**What I can do for you:**\nI can check the status of your refund for order **ORD-1002** to confirm that it was successfully sent to your bank on our end. Would you like me to do that for you now?\n\nPlease let me know, and I’ll be happy to help! 😊",
+      "latency_ms": 716.64,
+      "prompt_tokens": 68,
+      "completion_tokens": 314,
+      "total_tokens": 382,
+      "cost_inr": "0.121536",
+      "quality": {
+        "score": 1.0,
+        "matched_keywords": [
+          "refund",
+          "status",
+          "payment"
+        ],
+        "missing_keywords": [],
+        "passed": true
+      },
+      "status": "success"
+    },
+    {
+      "case_id": "refund_003",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_version": 2,
+      "latency_ms": 35.69,
+      "status": "failed",
+      "error": "Error code: 429 - Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m3q28s6neyb83295920ccpw2` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Used 928, Requested 134. Please try again in 3.719999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing"
+    }
+  ]
+}

@@ -1,0 +1,482 @@
+
+/* =========================================
+   TOMATO AI PLATFORM — GLOBAL
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: #f7f7f9;
+  color: #252630;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =========================================
+   APP LAYOUT
+========================================= */
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+}
+
+.sidebar {
+  width: 245px;
+  min-height: 100vh;
+  padding: 30px 20px;
+  background: #191a20;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   BRAND
+========================================= */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 65px;
+}
+
+.brand-mark {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  background: #e05252;
+  border-radius: 11px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.brand strong {
+  display: block;
+  font-size: 19px;
+}
+
+.brand span {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #9a9ba5;
+}
+
+/* =========================================
+   SIDEBAR NAVIGATION
+========================================= */
+
+.nav-label,
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #93949f;
+  font-weight: 700;
+}
+
+.nav-label {
+  margin-bottom: 15px;
+}
+
+.sidebar-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.sidebar .nav-item {
+  width: 100%;
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 12px 13px;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #a8a9b3;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sidebar .nav-item:hover {
+  background: #292a33;
+  color: #fff;
+}
+
+.sidebar .nav-item.active {
+  background: #303039;
+  color: #fff;
+  border-color: #41414c;
+}
+
+.sidebar .nav-item svg {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   SIDEBAR FOOTER
+========================================= */
+
+.sidebar-bottom {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #a8a9b3;
+}
+
+.sidebar-bottom span {
+  margin-left: auto;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #36b887;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 38px 46px;
+}
+
+.topbar,
+.top-actions,
+.overview-heading,
+.panel-heading,
+.metric-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar {
+  margin-bottom: 42px;
+}
+
+h1 {
+  margin: 9px 0 5px;
+  font-size: 29px;
+  letter-spacing: -1px;
+}
+
+.topbar p,
+.overview-heading p,
+.panel-heading p,
+.auth-panel p {
+  color: #858691;
+  font-size: 13px;
+  margin: 5px 0;
+}
+
+.top-actions {
+  gap: 10px;
+}
+
+/* =========================================
+   BUTTONS AND INPUTS
+========================================= */
+
+select,
+.refresh-button,
+.key-form input {
+  border: 1px solid #e6e6eb;
+  background: #fff;
+  border-radius: 8px;
+  padding: 11px 14px;
+  color: #343540;
+}
+
+.refresh-button,
+.key-form button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #e05252;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 17px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* =========================================
+   OVERVIEW
+========================================= */
+
+.overview-heading {
+  margin-bottom: 20px;
+}
+
+.overview-heading h2,
+.panel-heading h2,
+.auth-panel h2 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.live-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #399b77;
+}
+
+/* =========================================
+   METRIC CARDS
+========================================= */
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.metric-card,
+.panel,
+.auth-panel {
+  background: #fff;
+  border: 1px solid #ebebef;
+  border-radius: 12px;
+  padding: 21px;
+}
+
+.metric-top {
+  color: #858691;
+  font-size: 12px;
+}
+
+.metric-top svg {
+  color: #e05252;
+}
+
+.metric-card > strong {
+  display: block;
+  margin: 22px 0 7px;
+  font-size: 25px;
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
+}
+
+.metric-card small {
+  color: #a0a0aa;
+  font-size: 11px;
+}
+
+/* =========================================
+   DETAIL PANELS
+========================================= */
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.panel-heading {
+  margin-bottom: 20px;
+}
+
+.panel-heading p {
+  font-size: 11px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f2;
+  font-size: 12px;
+}
+
+.summary-row span {
+  color: #858691;
+}
+
+.summary-row strong {
+  font-weight: 600;
+}
+
+.team-panel {
+  margin-bottom: 25px;
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 12px;
+}
+
+th {
+  color: #92939c;
+  font-weight: 500;
+  background: #fafafd;
+}
+
+th,
+td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #eeeeF2;
+}
+
+/* =========================================
+   AUTHENTICATION
+========================================= */
+
+.auth-panel {
+  max-width: 570px;
+  margin: 50px auto;
+}
+
+.key-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.key-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+.error-message {
+  color: #c43f3f;
+  font-size: 12px;
+}
+
+.empty-state {
+  color: #858691;
+  font-size: 13px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+  color: #a0a0aa;
+  font-size: 11px;
+  padding: 20px 0;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1050px) {
+  .metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .main-content {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    padding: 18px;
+  }
+
+  .brand {
+    margin-bottom: 25px;
+  }
+
+  .sidebar-navigation {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .sidebar .nav-item {
+    width: auto;
+  }
+
+  .sidebar-bottom {
+    margin-top: 20px;
+  }
+
+  .main-content {
+    padding: 25px 18px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .top-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .key-form {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .metric-grid {
+    grid-template-columns: 1fr;
+  }
+}

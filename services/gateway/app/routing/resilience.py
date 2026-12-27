@@ -1,4 +1,6 @@
+import logging
 
+logger = logging.getLogger(__name__)
 import asyncio
 from time import perf_counter
 
@@ -12,9 +14,10 @@ from services.gateway.app.routing.circuit_breaker import CircuitBreaker
 
 MAX_RETRIES = 2
 REQUEST_TIMEOUT_SECONDS = 30
+BASE_BACKOFF_SECONDS = 0.5
 
 # One circuit breaker per provider.
-PROVIDER_CIRCUITS = {}
+PROVIDER_CIRCUITS: dict[str, CircuitBreaker] = {}
 
 
 def get_provider_circuit(provider_name: str) -> CircuitBreaker:
@@ -57,21 +60,19 @@ async def execute_with_fallback(
 
         circuit = get_provider_circuit(provider_name)
 
-        # Do not send requests to an open circuit.
+        # Check circuit availability before attempting a request.
         if not circuit.allow_request():
             errors.append(f"{provider_name}: circuit is open")
-            continue
-
-        # Chaos testing: simulate provider failure.
-        if chaos_provider == provider_name:
-            circuit.record_failure()
-            errors.append(f"{provider_name}: simulated failure")
             continue
 
         for attempt in range(MAX_RETRIES):
             start = perf_counter()
 
             try:
+                # Chaos testing: simulate provider failure.
+                if chaos_provider == provider_name:
+                    raise RuntimeError("Simulated provider failure")
+
                 response = await asyncio.wait_for(
                     provider.chat_completion(
                         messages=messages,
@@ -89,20 +90,45 @@ async def execute_with_fallback(
 
                 return response, provider_name
 
+            
             except Exception as exc:
+                latency_ms = (
+                    perf_counter() - start
+                ) * 1000
+
+                record_latency(provider_name, latency_ms)
                 circuit.record_failure()
+
+                status_code = getattr(exc, "status_code", None)
+                error_code = getattr(exc, "code", None)
+
+                logger.warning(
+                    "Provider request failed | "
+                    "provider=%s | attempt=%s/%s | "
+                    "error_type=%s | status_code=%s | "
+                    "error_code=%s",
+                    provider_name,
+                    attempt + 1,
+                    MAX_RETRIES,
+                    type(exc).__name__,
+                    status_code,
+                    error_code,
+                )
 
                 errors.append(
                     f"{provider_name} attempt {attempt + 1}: "
-                    f"{type(exc).__name__}"
+                    f"{type(exc).__name__} "
+                    f"(status={status_code})"
                 )
 
-                # Stop retrying if the circuit has opened.
-                if not circuit.allow_request():
-                    break
-
+                # Do not continue retrying an open circuit.
                 if attempt < MAX_RETRIES - 1:
-                    await asyncio.sleep(0.5 * (2 ** attempt))
+                    if not circuit.allow_request():
+                        break
+
+                    await asyncio.sleep(
+                        BASE_BACKOFF_SECONDS * (2 ** attempt)
+                    )
 
     raise RuntimeError(
         "All providers failed: " + "; ".join(errors)

@@ -2,6 +2,7 @@ import uuid
 
 from datetime import datetime, timezone
 from sqlalchemy import (
+    Column,
     String,
     Integer,
     Float,
@@ -57,7 +58,20 @@ class Team(Base):
         default="quality",
         server_default="quality",
     )
+    spent_inr = mapped_column(
+        Float,
+        nullable=False,
+        default=0.0,
+        server_default="0",
+    )
+    reserved_inr = mapped_column(
+        Float,
+        nullable=False,
+        default=0.0,
+        server_default="0",
+    )
 
+    
 class APIKey(Base):
     __tablename__ = "api_keys"
 
@@ -87,4 +101,27 @@ class APIKey(Base):
     created_at : Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         default = lambda: datetime.now(timezone.utc),
+    )
+
+class BudgetReservation(Base):
+    __tablename__ = "budget_reservations"
+
+    id = Column(String(36), primary_key=True)
+    team_id = Column(
+        String(36),
+        ForeignKey("teams.id"),
+        nullable=False,
+        index=True,
+    )
+    amount_inr = Column(Float, nullable=False)
+    status = Column(
+        String(20),
+        nullable=False,
+        default="reserved",
+        index=True,
+    )
+    created_at = Column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=lambda: datetime.now(timezone.utc),
     )
